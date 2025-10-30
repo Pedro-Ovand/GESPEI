@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ventas</title>
+    <link rel="stylesheet" href="../../public/assets/sales_area_style.css">
+</head>
+
+<?php 
+
+$inc = include '../../public/Conexion_bd.php';
+?>
+
+<body>
+<!-- Encabezado de la pagina -->
+    <header class="header">
+        <div class="header-left">
+            <img src="../../img/logo_comind.png" alt="Logotipo de la empresa" class="logo">
+            <div class="header-text">
+                <h1>Sistema de Gestión</h1>
+                <p>Dashboard de ventas</p>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="header-text">
+                <p class="nombre-vendedor">aqui tendra nombre del vendedor</p>
+                <p>Vendedor</p>
+            </div>
+            <button class="profile">Logo para perfil</button>
+        </div>
+    </header>
+
+<!-- Esta seccion son las cajas de estadisticas-->
+    <div class="box-all">
+
+        <div class="box-item">
+            <div>
+                <p>Pedidos en proceso</p>
+                <p class="valor">24</p>
+            </div>
+            <svg class="icon-refresh" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 -10 24 44"
+                fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+                <path d="M21 3v5h-5" />
+                <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+                <path d="M8 16H3v5" />
+            </svg>
+        </div>
+
+
+        <div class="box-item">
+            <div>
+                <p>Listo para entrega</p>
+                <p class="valor">5</p>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 -10 24 44" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="icon-package">
+                <path
+                    d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+                <path d="M12 22V12" />
+                <polyline points="3.29 7 12 12 20.71 7" />
+                <path d="m7.5 4.27 9 5.15" />
+            </svg>
+        </div>
+
+
+        <div class="box-item">
+            <div>
+                <p>Completados (Últimos 7 días)</p>
+                <p class="valor">15</p>
+            </div>
+
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 -10 24 44" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="icon-check">
+                <path
+                    d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+                <path d="m9 12 2 2 4-4" />
+            </svg>
+        </div>
+
+    </div>
+
+
+
+<!--Inicio de consulta SQL para poder generar el listado de pedidos recientes-->
+
+    <?php
+    $consulta = "SELECT 
+    -- Información del Pedido
+    p.id_pedido, 
+    p.cod_interno_producto, 
+    p.fecha_envio, 
+
+    
+    -- Información de Asignación (aceptación)
+    a.fecha_asignacion,
+    
+    -- Información del Empleado de Taller
+    e.nombre,
+    
+    -- Información del Historial (el estatus más reciente)
+    hp.estatus_actual 
+FROM 
+    pedido p 
+-- 1. Unir con la Asignación para obtener la Fecha de Aceptación
+JOIN 
+    asignacion_taller a ON p.id_pedido = a.id_pedido_fk
+-- 2. Unir con Empleado para obtener el Nombre del Tallerista
+JOIN 
+    empleado e ON a.id_empleado_taller_fk = e.id_empleado
+-- 3. Unir con Historial para obtener el estatus
+JOIN 
+    historial_pedido hp ON p.id_pedido = hp.id_pedido_fk
+-- 4. Subconsulta para asegurar que solo traemos el ÚLTIMO estatus
+WHERE
+    hp.id_historial IN (
+        SELECT MAX(id_historial)
+        FROM historial_pedido
+        GROUP BY id_pedido_fk
+    )
+
+-- 6. OPCIONAL: Ordenar por el estatus más reciente o ID de Pedido
+ORDER BY 
+    p.id_pedido DESC";
+
+    ?>
+
+    
+<!--Inicio caja contenedora de los pedidos recientes, etapa 1 donde se muestra botones-->
+    <div class="content-all">
+        <p class="title-content">Pedidos Recientes</p>
+        <div class="content-buttons">
+            <form action="" method="get" class="busqueda">
+                <input  class="search-input" type="text" name="busqueda" placeholder="Buscar por area, puesto o nombre de empresa..."> <br>
+                <button class="search-btn" type="submit" name="enviar" value="Buscar">Buscar</button>
+            </form>
+
+            <select class="select-estatus" name="estatus" id="estatus-select">
+                <option value="">Todos los estatus</option>
+                <option value="pendiente">Pendiente</option>
+                <option value="completado">Completado</option>
+            </select>
+
+            <select class="select-estatus" name="estatus" id="estatus-select">
+                <option value="">Todos los tipos</option>
+                <option value="pendiente">Pendiente</option>
+                <option value="completado">Completado</option>
+            </select>
+        </div>
+
+<!--Inicio caja contenedora de los pedidos recientes, etapa 2 donde las cajas de informacion de cada pedido-->
+        <section class="Pedidos-recientes">
+            <p>ID del pedido</p>
+            <p>Codigo Interno del Producto</p>
+            <p>Empleado de Taller</p>
+            <p>Fecha de Envio</p>
+            <p>Fecha de Aceptacion</p>
+            <p>Estatus</p>
+        </section>
+
+        <?php
+        
+        $resultado = mysqli_query($conexion, $consulta);
+        if($resultado){
+            while ($row = $resultado->fetch_array()){
+            $Id_pedido = $row['id_pedido'];
+            $Cod_interno = $row['cod_interno_producto'];
+            $Empleado_taller = $row['nombre'];
+            $Fecha_envio = $row['fecha_envio'];
+            $Fecha_aceptacion = $row['fecha_asignacion'];
+            $Estatus = $row['estatus_actual'];
+    ?>
+
+        <div class="box">
+            <form action="PuestosEstudiante.php" method="POST">
+                <input type="hidden" name="id_vacante" value="<?php echo $Id_pedido; ?>">
+                <button type="submit" class="box-order">
+                    <p><?php echo $Id_pedido; ?></p> 
+                    <p><?php echo $Cod_interno ?> </p> 
+                    <p><?php echo $Empleado_taller ?></p>  
+                    <p><?php echo $Fecha_envio ?></p> 
+                    <p><?php echo $Fecha_aceptacion ?></p> 
+                    <p><?php echo $Estatus ?></p>
+                </button>
+            </form>
+        </div>
+    
+        <?php
+
+        }
+    }
+
+?>
+
+
+    </div>
+</body>
+
+</html>

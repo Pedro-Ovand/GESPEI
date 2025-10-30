@@ -90,40 +90,184 @@ body {
     flex: 1;
     min-width: 0;
     padding: 8px;
-    background: #3ad;
+    background: #FFFFFF;
     border-radius: 15px;
-    
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
 }
 
+.box-item p{
+    font-size: 20px;
+    font-weight: 600;
+    color: #374151;
+    margin-left: 20px;
+}
+
+.box-item .valor {
+    font-size: 32px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.box-item:hover {
+    box-shadow: 0 6px 8px -1px rgb(0 0 0 / 0.15), 0 4px 6px -2px rgb(0 0 0 / 0.1);
+    cursor: pointer;
+}
 
 .icon-refresh {
-    color: #1470f5;
-    /* controla el color del trazo */
+    margin-right: 40px;
+    color: #2563EB;
     width: 76px;
     height: 76px;
     display: block;
-    background-color: #416db4b6;
-    /* evita espacios inline inesperados */
+    background-color: #EFF6FF;
+    border-radius: 15px;
 }
 
-/* ejemplo: cambiar color al pasar el ratón por todo el .box-item */
 .box-item:hover .icon-refresh {
     color: #0a5be0;
 }
 
-/* ejemplo: color distinto por tipo de box */
-.box-item.pedidos .icon-refresh {
-    color: #1470f5;
+.icon-package {
+    margin-right: 40px;
+    color: #16A34A;
+    width: 76px;
+    height: 76px;
+    display: block;
+    background-color: #F0FDF4;
+    border-radius: 15px;
 }
 
-/* azul */
-.box-item.entrega .icon-refresh {
-    color: #10b981;
+
+.icon-check {
+    margin-right: 40px;
+    color: #4B5563;
+    width: 76px;
+    height: 76px;
+    display: block;
+    background-color: #F9FAFB;
+    border-radius: 15px;
+}
+.content-buttons {
+    display: flex;
+    gap: 10px;
 }
 
-/* verde */
-.box-item.completados .icon-refresh {
-    color: #f59e0b;
+.title-content{
+    font-size: 34px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0px 0 10px 75px;
+    padding: 20px 0 20px 0 ;
+    
 }
 
-/* amarillo */
+.content-all{
+    background-color: #FFFFFF;
+    width: 95%;
+    height: auto;
+    margin: auto;
+    box-shadow: 0 6px 8px -1px rgb(0 0 0 / 0.15), 0 4px 6px -2px rgb(0 0 0 / 0.1);
+    padding: 0 20px 0 20px;
+    border-radius: 15px;
+}
+
+.busqueda {
+    display: flex;
+    gap: 3px;              /* espacio entre input y botón */
+    align-items: center;
+    width: 100%;
+    max-width: 720px;      /* opcional: ancho máximo del grupo */
+    margin: 0 0 0 5%;             /* quita márgenes por defecto si los hubiera */
+}
+
+.search-input {
+    flex: 1;               /* el input ocupa el espacio disponible */
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.search-btn {
+    padding: 10px 14px;
+    border: none;
+    background: #0052A3;   /* color del botón */
+    color: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    margin: 0 20px 0 0; 
+}
+.search-btn:hover { background: #0a63c9; }
+
+.select-estatus{
+    width: 250px;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+/* Estilos para la sección de pedidos recientes */
+.Pedidos-recientes {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: 
+        100px /* ID Pedido (Ancho fijo, no crecerá) */
+        180px /* Código Interno (Ancho fijo) */
+        2fr /* Empleado (2 partes de espacio libre) */
+        1.5fr /* Fecha de Envío */
+        1.5fr /* Fecha de Aceptación */
+        1fr; /* Estatus (1 parte de espacio libre) */
+    
+    gap: 6%; /* Espacio entre columnas, manejado por el grid, no por margin */
+    padding: 15px 15px; /* Padding interior del contenedor */
+    background-color: #FFFFFF;
+    font-weight: 600; /* Hace que la cabecera se vea mejor */
+    color: #000000; /* Color de texto para la cabecera */
+    border-bottom: 1px solid #d1d5db; 
+}
+
+.box {
+    /* El contenedor 'box' debe ser un div simple o quitarlo */
+    padding: 0; /* Asegurar que no tiene padding que rompa el layout */
+
+}
+
+.box-order{
+    width: 100%;
+    display: grid;
+    grid-template-columns: 
+        80px /* ID Pedido */
+        180px /* Código Interno */
+        2fr /* Empleado */
+        1.5fr /* Fecha de Envío */
+        1.5fr /* Fecha de Aceptación */
+        1fr; /* Estatus */
+    gap: 7%; /* Mismo gap */
+    padding: 15px 20px;
+    /* Resetear estilos del botón que pueden causar problemas */
+    border: none;
+    text-align: left; /* Alinea el texto a la izquierda en las columnas */
+    cursor: pointer;
+
+    border-bottom: 1px solid #d1d5db; /* Usamos la misma configuración */
+
+    /* OPCIONAL: Quitar el color de fondo si quieres que solo se vean las líneas sobre el fondo del contenedor */
+    background-color: transparent;
+}
+.box-order:hover {
+    background-color: #F3F4F6; /* Efecto hover para la fila */
+}
+
+.box-order p {
+    /* Resetear el margin-left que estaba causando el desalineamiento */
+    margin-left: 0; 
+    font-size: 16px;
+    color: #4B5563;
+    font-weight: 500;
+    /* Aseguramos que el texto largo no desborde, sino que se corte */
+    white-space: nowrap; 
+    overflow: hidden;
+    text-overflow: ellipsis;
+}   

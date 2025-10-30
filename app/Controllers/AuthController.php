@@ -24,7 +24,7 @@ include '../../public/Conexion_bd.php';
         echo '
         <script>
         alert("Usuario no existe, por favor verifique los datos introducidos");
-        window.location = "../../index.html";
+        window.location = "../../index.php";
         </script>
         ';
         exit;
