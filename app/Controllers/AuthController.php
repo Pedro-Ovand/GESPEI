@@ -16,7 +16,7 @@ include '../../public/Conexion_bd.php';
         
         $datos = mysqli_fetch_assoc($validar_login);
 
-    // Almacenar tanto el usuario como el Id_empresa en la sesión (otra tabla que registre cuando entraron)
+
     $_SESSION['email'] = $datos['correo_electronico_per'];
         header("location: ../../views/area_venta/index.html");
         exit;
