@@ -1,3 +1,5 @@
+<?php require_once '../../app/Controllers/auth_check.php'; ?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,10 +8,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ventas</title>
     <link rel="stylesheet" href="../../public/assets/sales_area_style.css">
+    <link rel="icon" type="image/png" href="../../img/logo_comind.png">
 </head>
 
 <?php 
-require_once '../../app/Controllers/auth_check.php';
 $inc = include '../../public/Conexion_bd.php';
 
 $pedidos_en_proceso_consulta = "
@@ -97,11 +99,23 @@ $conteo_completados = $fila_completados['pedidos_completados'];
 
         <div class="header-right">
             <div class="header-text">
-                <p class="nombre-vendedor"><?php echo $nombre_empleado; ?></p>
-                <p>Vendedor</p>
+                    <p class="nombre-vendedor"><?php echo $nombre_empleado; ?></p>
+                    <p>Vendedor</p>
             </div>
-            <button class="profile">Logo para perfil</button>
+            
+            <div class="profile-dropdown">
+                <button class="profile-btn" id="profile-toggle">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-icon lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </button>
+
+                <div class="dropdown-content" id="profile-menu">
+                    <a href="../../views/users/profile.php">Ver Perfil</a> 
+                    <a href="../../app/Controllers/LogoutController.php">Cerrar Sesión</a>
+                </div>
+            </div>
         </div>
+
+        
     </header>
 
 <!-- Esta seccion son las cajas de estadisticas-->
@@ -162,40 +176,26 @@ $conteo_completados = $fila_completados['pedidos_completados'];
 
     <?php
     $consulta = "SELECT 
-    -- Información del Pedido
     p.id_pedido, 
     p.cod_interno_producto, 
     p.fecha_envio, 
-
-    
-    -- Información de Asignación (aceptación)
     a.fecha_asignacion,
-    
-    -- Información del Empleado de Taller
     e.nombre,
-    
-    -- Información del Historial (el estatus más reciente)
     hp.estatus_actual 
 FROM 
     pedido p 
--- 1. Unir con la Asignación para obtener la Fecha de Aceptación
 JOIN 
     asignacion_taller a ON p.id_pedido = a.id_pedido_fk
--- 2. Unir con Empleado para obtener el Nombre del Tallerista
 JOIN 
     empleado e ON a.id_empleado_taller_fk = e.id_empleado
--- 3. Unir con Historial para obtener el estatus
 JOIN 
     historial_pedido hp ON p.id_pedido = hp.id_pedido_fk
--- 4. Subconsulta para asegurar que solo traemos el ÚLTIMO estatus
 WHERE
     hp.id_historial IN (
         SELECT MAX(id_historial)
         FROM historial_pedido
         GROUP BY id_pedido_fk
     )
-
--- 6. OPCIONAL: Ordenar por el estatus más reciente o ID de Pedido
 ORDER BY 
     p.id_pedido DESC";
 
@@ -239,42 +239,44 @@ ORDER BY
             <p>Estatus</p>
         </section>
 
-        <?php
+        <div class="boxes-container">
+            <?php
+            
+            $resultado = mysqli_query($conexion, $consulta);
+            if($resultado){
+                while ($row = $resultado->fetch_array()){
+                $Id_pedido = $row['id_pedido'];
+                $Cod_interno = $row['cod_interno_producto'];
+                $Empleado_taller = $row['nombre'] . ' ' . $row['ap_p'] . ' ' . $row['ap_m'];
+                $Fecha_envio = $row['fecha_envio'];
+                $Fecha_aceptacion = $row['fecha_asignacion'];
+                $Estatus = $row['estatus_actual'];
+        ?>
+
+            <div class="box">
+                <form action="PuestosEstudiante.php" method="POST">
+                    <input type="hidden" name="id_vacante" value="<?php echo $Id_pedido; ?>">
+                    <button type="submit" class="box-order">
+                        <p><?php echo $Id_pedido; ?></p> 
+                        <p><?php echo $Cod_interno ?> </p> 
+                        <p><?php echo $Empleado_taller ?></p>  
+                        <p><?php echo $Fecha_envio ?></p> 
+                        <p><?php echo $Fecha_aceptacion ?></p> 
+                        <p><?php echo $Estatus ?></p>
+                    </button>
+                </form>
+            </div>
         
-        $resultado = mysqli_query($conexion, $consulta);
-        if($resultado){
-            while ($row = $resultado->fetch_array()){
-            $Id_pedido = $row['id_pedido'];
-            $Cod_interno = $row['cod_interno_producto'];
-            $Empleado_taller = $row['nombre'];
-            $Fecha_envio = $row['fecha_envio'];
-            $Fecha_aceptacion = $row['fecha_asignacion'];
-            $Estatus = $row['estatus_actual'];
-    ?>
+            <?php
 
-        <div class="box">
-            <form action="PuestosEstudiante.php" method="POST">
-                <input type="hidden" name="id_vacante" value="<?php echo $Id_pedido; ?>">
-                <button type="submit" class="box-order">
-                    <p><?php echo $Id_pedido; ?></p> 
-                    <p><?php echo $Cod_interno ?> </p> 
-                    <p><?php echo $Empleado_taller ?></p>  
-                    <p><?php echo $Fecha_envio ?></p> 
-                    <p><?php echo $Fecha_aceptacion ?></p> 
-                    <p><?php echo $Estatus ?></p>
-                </button>
-            </form>
-        </div>
-    
-        <?php
-
+            }
         }
-    }
 
-?>
-
-
+    ?>
+        </div>
     </div>
+
+    <script src="../../public/assets/Js/app.js"></script>
 </body>
 
 </html>

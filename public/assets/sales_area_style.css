@@ -164,7 +164,7 @@ body {
 .content-all{
     background-color: #FFFFFF;
     width: 95%;
-    height: auto;
+    height: 650px;
     margin: auto;
     box-shadow: 0 6px 8px -1px rgb(0 0 0 / 0.15), 0 4px 6px -2px rgb(0 0 0 / 0.1);
     padding: 0 20px 0 20px;
@@ -270,4 +270,59 @@ body {
     white-space: nowrap; 
     overflow: hidden;
     text-overflow: ellipsis;
-}   
+} 
+
+/* Contenedor del Dropdown */
+.profile-dropdown {
+    position: relative; /* CRUCIAL: Sirve como punto de referencia para el menú absoluto */
+    display: inline-block;
+}
+
+/* El botón que hace visible el menú */
+.profile-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 30px;
+    cursor: pointer;
+    /* ... (resto de tus estilos del botón profile) ... */
+}
+
+/* Contenido del Dropdown (el menú en sí) */
+.dropdown-content {
+    display: none; /* Inicialmente OCULTO */
+    position: absolute;
+    right: 0; /* Lo alinea a la derecha del botón */
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 10; /* Asegura que esté por encima de otros elementos */
+    border-radius: 4px;
+    padding: 5px 0;
+}
+
+/* Estilos para los links del menú */
+.dropdown-content a {
+    color: #333;
+    padding: 10px 16px;
+    text-decoration: none;
+    display: block; /* Ocupa todo el ancho */
+}
+
+.dropdown-content a:hover {
+    background-color: #ddd;
+}
+
+/* CLASE QUE SE ACTIVARÁ CON JAVASCRIPT */
+.show {
+    display: block;
+}
+
+.profile-btn svg { 
+    /* Esta propiedad CSS hace que el SVG ignore el clic y lo pase al elemento debajo (el botón) */
+    pointer-events: none; 
+}
+
+.boxes-container {
+    height: 340px;
+    overflow: auto;
+}
