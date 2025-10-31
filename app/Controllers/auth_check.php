@@ -7,6 +7,8 @@
         die(); 
     }
 
-    $id_empleado = $_SESSION['id_empleado']; 
+    // Si la sesión existe, definimos las variables GLOBALES que usaremos en la vista:
+$id_empleado = $_SESSION['id_empleado']; 
+$id_rol = $_SESSION['id_rol']; 
     // Ahora tienes el ID del empleado que está viendo esta página, listo para usar.
 ?>

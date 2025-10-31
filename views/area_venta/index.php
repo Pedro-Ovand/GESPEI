@@ -9,11 +9,82 @@
 </head>
 
 <?php 
-
+require_once '../../app/Controllers/auth_check.php';
 $inc = include '../../public/Conexion_bd.php';
+
+$pedidos_en_proceso_consulta = "
+    SELECT 
+        COUNT(p.id_pedido) AS total_en_proceso
+    FROM 
+        pedido p 
+    JOIN 
+        historial_pedido hp ON p.id_pedido = hp.id_pedido_fk
+    WHERE
+        hp.id_historial IN (
+            SELECT MAX(id_historial)
+            FROM historial_pedido
+            GROUP BY id_pedido_fk
+        )
+        AND hp.estatus_actual = 'En proceso'
+";
+
+$resultado_proceso = mysqli_query($conexion, $pedidos_en_proceso_consulta);
+$fila_proceso = mysqli_fetch_assoc($resultado_proceso);
+$conteo_en_proceso = $fila_proceso['total_en_proceso'];
+
+$listo_para_entrega_consulta = "
+    SELECT 
+        COUNT(p.id_pedido) AS lista_entrega
+    FROM 
+        pedido p 
+    JOIN 
+        historial_pedido hp ON p.id_pedido = hp.id_pedido_fk
+    WHERE
+        hp.id_historial IN (
+            SELECT MAX(id_historial)
+            FROM historial_pedido
+            GROUP BY id_pedido_fk
+        )
+        AND hp.estatus_actual = 'Listo para entrega'
+";
+
+$resultado_entrega = mysqli_query($conexion, $listo_para_entrega_consulta);
+$fila_entrega = mysqli_fetch_assoc($resultado_entrega);
+$conteo_entrega = $fila_entrega['lista_entrega'];
+
+$pedidos_completados_consulta = "
+    SELECT 
+        COUNT(p.id_pedido) AS pedidos_completados
+    FROM pedido p
+    INNER JOIN historial_pedido hp 
+        ON p.id_pedido = hp.id_pedido_fk
+    WHERE hp.id_historial = (
+            SELECT MAX(hp2.id_historial)
+            FROM historial_pedido hp2
+            WHERE hp2.id_pedido_fk = p.id_pedido
+        )
+    AND hp.estatus_actual = 'Entregado'
+    AND hp.fecha_actualizacion >= DATE_SUB(CURDATE(), INTERVAL 7 DAY);
+";
+
+
+
+$resultado_completados = mysqli_query($conexion, $pedidos_completados_consulta);
+$fila_completados = mysqli_fetch_assoc($resultado_completados);
+$conteo_completados = $fila_completados['pedidos_completados'];
+
 ?>
 
 <body>
+
+
+<?php
+    $perfil = "SELECT nombre, ap_p, ap_m FROM empleado WHERE Id_empleado = $id_empleado";
+    $resultado_perfil = mysqli_query($conexion, $perfil);
+    $datos_empleado = mysqli_fetch_assoc($resultado_perfil);
+    $nombre_empleado = $datos_empleado['nombre'] . ' ' . $datos_empleado['ap_p'] . ' ' . $datos_empleado['ap_m'];
+    
+?>
 <!-- Encabezado de la pagina -->
     <header class="header">
         <div class="header-left">
@@ -26,7 +97,7 @@ $inc = include '../../public/Conexion_bd.php';
 
         <div class="header-right">
             <div class="header-text">
-                <p class="nombre-vendedor">aqui tendra nombre del vendedor</p>
+                <p class="nombre-vendedor"><?php echo $nombre_empleado; ?></p>
                 <p>Vendedor</p>
             </div>
             <button class="profile">Logo para perfil</button>
@@ -39,7 +110,7 @@ $inc = include '../../public/Conexion_bd.php';
         <div class="box-item">
             <div>
                 <p>Pedidos en proceso</p>
-                <p class="valor">24</p>
+                <p class="valor"><?php echo $conteo_en_proceso; ?></p>
             </div>
             <svg class="icon-refresh" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 -10 24 44"
                 fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
@@ -54,7 +125,7 @@ $inc = include '../../public/Conexion_bd.php';
         <div class="box-item">
             <div>
                 <p>Listo para entrega</p>
-                <p class="valor">5</p>
+                <p class="valor"><?php echo $conteo_entrega; ?></p>
             </div>
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 -10 24 44" fill="none"
                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -71,7 +142,7 @@ $inc = include '../../public/Conexion_bd.php';
         <div class="box-item">
             <div>
                 <p>Completados (Últimos 7 días)</p>
-                <p class="valor">15</p>
+                <p class="valor"><?php echo $conteo_completados; ?></p>
             </div>
 
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 -10 24 44" fill="none"
@@ -142,14 +213,19 @@ ORDER BY
 
             <select class="select-estatus" name="estatus" id="estatus-select">
                 <option value="">Todos los estatus</option>
-                <option value="pendiente">Pendiente</option>
-                <option value="completado">Completado</option>
+                <option value="pendiente">Notificado</option>
+                <option value="completado">Recibido</option>
+                <option value="completado">En proceso</option>
+                <option value="completado">Listo para entrega</option>
+                <option value="completado">Pendiente de refacciones</option>
+                <option value="completado">Entregado</option>
+                <option value="cancelado">Cancelado</option>
             </select>
 
             <select class="select-estatus" name="estatus" id="estatus-select">
-                <option value="">Todos los tipos</option>
-                <option value="pendiente">Pendiente</option>
-                <option value="completado">Completado</option>
+                <option value="">Todos los tiempos</option>
+                <option value="pendiente">Ultimos 7 dias</option>
+                <option value="completado">Ultimos 30 dias</option>
             </select>
         </div>
 
