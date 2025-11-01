@@ -181,6 +181,8 @@ $conteo_completados = $fila_completados['pedidos_completados'];
     p.fecha_envio, 
     a.fecha_asignacion,
     e.nombre,
+    e.ap_p,
+    e.ap_m,
     hp.estatus_actual 
 FROM 
     pedido p 
@@ -204,7 +206,10 @@ ORDER BY
     
 <!--Inicio caja contenedora de los pedidos recientes, etapa 1 donde se muestra botones-->
     <div class="content-all">
-        <p class="title-content">Pedidos Recientes</p>
+        <div class="content-header">
+            <p class="title-content">Pedidos Recientes</p>
+            <button class="btn-new-order">+  Crear nuevo pedido</button>
+        </div>
         <div class="content-buttons">
             <form action="" method="get" class="busqueda">
                 <input  class="search-input" type="text" name="busqueda" placeholder="Buscar por area, puesto o nombre de empresa..."> <br>

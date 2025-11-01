@@ -156,9 +156,8 @@ body {
     font-size: 34px;
     font-weight: 700;
     color: #111827;
-    margin: 0px 0 10px 75px;
-    padding: 20px 0 20px 0 ;
-    
+    margin: 0;
+    padding: 20px 0 20px 0 ;   
 }
 
 .content-all{
@@ -169,6 +168,31 @@ body {
     box-shadow: 0 6px 8px -1px rgb(0 0 0 / 0.15), 0 4px 6px -2px rgb(0 0 0 / 0.1);
     padding: 0 20px 0 20px;
     border-radius: 15px;
+}
+
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 0 10px 75px;
+    padding: 20px 0 0 0 ;
+}
+
+.content-header .btn-new-order {
+    padding: 10px 16px;
+    background-color: #0052A3;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    height: 70px;
+    width: 245px;
+}
+
+.content-header .btn-new-order:hover {
+    background-color: #0a63c9;
 }
 
 .busqueda {
