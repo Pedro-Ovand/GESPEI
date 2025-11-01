@@ -17,70 +17,67 @@
             <p>Complete el formulario para registrar un nuevo pedido</p>
         </div>
 
-        <div class="header-right"></div>
+        <div class="header-right">
             <button class="btn-cancel">Cancelar</button>
             <button class="btn-registrar">Registrar Pedido</button>
         </div>
     </div>
 
-    <div class="section-one">
+    <div class="section">
         <h2>Identificación y Tipo de Solicitud</h2>
+        <div class="section-box">
+            <div class="section-left">
+                <label>Causa del Pedido</label>
+                <select class="select-causa" name="causa" id="causa-select">
+                    <option value="pendiente">Creación</option>
+                    <option value="completado">Modificación</option>
+                    <option value="completado">Mantenimiento</option>
+                    <option value="completado">Chequeo</option>
+                    <option value="completado">Reparación</option>
+                </select>
 
-        <div class="section-left">
-            <p>Causa del Pedido</p>
-            <select class="select-causa" name="causa" id="causa-select">
-                <option value="pendiente">Creación</option>
-                <option value="completado">Modificación</option>
-                <option value="completado">Mantenimiento</option>
-                <option value="completado">Chequeo</option>
-                <option value="completado">Reparación</option>
-            </select>
 
-
-            <p>Fecha de Envio de la Orden</p>
-            <input type="date" name="fecha_envio" class="input-fecha-envio">
-        </div>
-        <div class="section-right">
-            <p>Fecha Limite de Entrega</p>
-            <input type="date" name="fecha_limite" class="input-fecha-limite">
+                <label>Fecha de Envio de la Orden</label>
+                <input type="date" name="fecha_envio" class="input-fecha">
+            </div>
+            <div class="section-right">
+                <label for="text-fechalimite">Fecha Limite de Entrega</label>
+                <input type="date" name="fecha_limite" class="input-fecha">
+            </div>
         </div>
     </div>
 
-    <div class="section-two">
+    <div class="section">
         <h2>Detalles del Producto</h2>
+        <div class="section-box">
+            <div class="section-left">
+                <label>Nombre del Producto</label>
+                <input type="text" required name="nombre_producto" maxlength="255"
+                    placeholder="Ej. Manguera de altra presión" class="input-nombre-producto">
 
-        <div class="section-left-two">
-            <p>Nombre del Producto</p>
-            <input type="text" required name="nombre_producto" maxlength="255"
-                placeholder="Ej. Manguera de altra presión">
-
-            <p>Cantidad de Piezas a Entregar</p>
-            <div class="quantity-control">
-                <button type="button" class="quantity-btn minus-btn" data-action="minus">-</button>
-                <input type="number" name="cantidad" id="cantidad" class="quantity-input" value="1" min="1" required>
-                <button type="button" class="quantity-btn plus-btn" data-action="plus">+</button>
+                <label>Cantidad de Piezas a Entregar</label>
+                <div class="quantity-control">
+                    <button type="button" class="quantity-btn minus-btn" data-action="minus">-</button>
+                    <input type="number" name="cantidad" id="cantidad" class="quantity-input" value="1" min="1"
+                        required>
+                    <button type="button" class="quantity-btn plus-btn" data-action="plus">+</button>
+                </div>
             </div>
-        </div>
-
-        <div class="section-right-two">
-
-            <p>ID o Código Interno</p>
-            <input type="text" name="codigo" id="codigo" class="codigo-interno" required maxlength="100"
-                placeholder="Ej. PRO-1025">
-
+            <div class="section-right">
+                <label>ID o Código Interno</label>
+                <input type="text" name="codigo" id="codigo" class="codigo-interno" required maxlength="100"
+                    placeholder="Ej. PRO-1025">
+            </div>
         </div>
     </div>
 
     <div class="section-three">
         <h2>Descripción de la Causa o Detalles Adicionales</h2>
-
-        <label>Descripción</label>
-        <div class="box">
+        
+        <label class="text-description">Descripción</label>
             <textarea name="Contenido" class="Contenido" required maxlength="500"
-                placeholder="Describa brevemente la causa del pedido o los detalles específicos del trabajo solicitado.">
-            </textarea>
-        </div>
-        <label>Minimo 3 caracteres</label>
+                placeholder="Describa brevemente la causa del pedido o los detalles específicos del trabajo solicitado."></textarea>
+        <label class="small-text">Minimo 3 caracteres</label>
 
     </div>
 

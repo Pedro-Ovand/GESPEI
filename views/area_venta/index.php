@@ -208,7 +208,7 @@ ORDER BY
     <div class="content-all">
         <div class="content-header">
             <p class="title-content">Pedidos Recientes</p>
-            <button class="btn-new-order">+  Crear nuevo pedido</button>
+            <button class="btn-new-order" onclick="window.location.href='pedido.html'">+  Crear nuevo pedido</button>
         </div>
         <div class="content-buttons">
             <form action="" method="get" class="busqueda">
