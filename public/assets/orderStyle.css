@@ -118,7 +118,7 @@ body {
 
 .input-fecha{
     margin: 0 0 10px 37px;
-    width: 450px;
+    width: 300px;
     height: 40px;
     border-radius: 5px;
 }
@@ -126,14 +126,14 @@ body {
 
 .input-nombre-producto{
     margin: 0 0 10px 37px;
-    width: 450px;
+    width: 300px;
     height: 40px;
     border-radius: 5px;
 }
 
 .codigo-interno{
     margin: 0 0 10px 37px;
-    width: 450px;
+    width: 300px;
     height: 40px;
     border-radius: 5px;
 }
