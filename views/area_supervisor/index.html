@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Area taller</title>
+    <link rel="stylesheet" href="">
+    <link rel="icon" type="image/png" href="../../img/logo_comind.png">
+</head>
+<body>
+    
+    <div class="container-all">
+    
+        <div class="container-one">
+
+            <img src="../../img/logo_comind.png" alt="Logotipo de la empresa" class="logo">
+            <div class="header-text">
+                <h1>Sistema de Gestión</h1>
+                <p>Dashboard de taller</p>
+            </div>
+
+        </div>
+
+        <div class="container-two">
+
+            <button class="btn-inicio"> <p>Inicio</p>
+
+            </button>
+
+            <button class="btn-historial"> <p>Historial</p>
+
+            </button>
+
+            <button class="btn-perfil"> <p>Perfil</p>
+
+            </button>
+
+        </div>
+
+            </button>
+
+            <button>
+
+            </button>
+
+            <button>
+
+            </button>
+
+        </div>
+
+        <div class="container-three">
+
+        </div>
+
+    </div>
+
+
+
+<!-- Encabezado de la pagina -->
+    <header class="header">
+        <div class="header-left">
+            <img src="../../img/logo_comind.png" alt="Logotipo de la empresa" class="logo">
+            <div class="header-text">
+                <h1>Sistema de Gestión</h1>
+                <p>Dashboard de ventas</p>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="header-text">
+                    <p class="nombre-vendedor"><?php echo $nombre_empleado; ?></p>
+                    <p>Vendedor</p>
+            </div>
+            
+            <div class="profile-dropdown">
+                <button class="profile-btn" id="profile-toggle">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-icon lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </button>
+
+                <div class="dropdown-content" id="profile-menu">
+                    <a href="../../views/users/profile.php">Ver Perfil</a> 
+                    <a href="../../app/Controllers/LogoutController.php">Cerrar Sesión</a>
+                </div>
+            </div>
+        </div>
+
+        
+    </header>
+
+<!-- Esta seccion son las cajas de estadisticas-->
+    <div class="box-all">
+
+        <div class="box-item">
+            <div>
+                <p>Pedidos en proceso</p>
+                <p class="valor"><?php echo $conteo_en_proceso; ?></p>
+            </div>
+            <svg class="icon-refresh" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 -10 24 44"
+                fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+                <path d="M21 3v5h-5" />
+                <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+                <path d="M8 16H3v5" />
+            </svg>
+        </div>
+
+
+        <div class="box-item">
+            <div>
+                <p>Listo para entrega</p>
+                <p class="valor"><?php echo $conteo_entrega; ?></p>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 -10 24 44" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="icon-package">
+                <path
+                    d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+                <path d="M12 22V12" />
+                <polyline points="3.29 7 12 12 20.71 7" />
+                <path d="m7.5 4.27 9 5.15" />
+            </svg>
+        </div>
+
+
+        <div class="box-item">
+            <div>
+                <p>Completados (Últimos 7 días)</p>
+                <p class="valor"><?php echo $conteo_completados; ?></p>
+            </div>
+
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 -10 24 44" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="icon-check">
+                <path
+                    d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+                <path d="m9 12 2 2 4-4" />
+            </svg>
+        </div>
+
+    </div>
+
+
+
+</body>
+</html>

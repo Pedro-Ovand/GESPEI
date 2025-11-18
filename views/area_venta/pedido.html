@@ -11,7 +11,7 @@
 
 <body>
 
-    <form action="#" method="POST" class="form-pedido">
+    <form action="../../app/Controllers/submit_order.php" method="POST" class="form-pedido">
         <div class="container-form-pedido">
             <div class="header-left">
                 <h1>Nuevo Pedido</h1>
@@ -29,21 +29,22 @@
             <div class="section-box">
                 <div class="section-left">
                     <label>Causa del Pedido</label>
-                    <select class="select-causa" name="causa" id="causa-select">
-                        <option value="pendiente">Creación</option>
-                        <option value="completado">Modificación</option>
-                        <option value="completado">Mantenimiento</option>
-                        <option value="completado">Chequeo</option>
-                        <option value="completado">Reparación</option>
+                    <select class="select-causa" name="causa_select" id="causa_select">
+                        <option value="creacion">Creación</option>
+                        <option value="modificacion">Modificación</option>
+                        <option value="mantenimiento">Mantenimiento</option>
+                        <option value="chequeo">Chequeo</option>
+                        <option value="reparacion">Reparación</option>
                     </select>
 
 
-                    <label>Fecha de Envio de la Orden</label>
-                    <input type="date" name="fecha_envio" class="input-fecha">
+                    <label>Ubicación del producto a entregar</label>
+                    <input type="text" required name="Ubicacion" maxlength="255"
+                        placeholder="Ej. Almacén Principal, Estante B" class="input-nombre-producto" id="Ubicacion">
                 </div>
                 <div class="section-right">
                     <label for="text-fechalimite">Fecha Limite de Entrega</label>
-                    <input type="date" name="fecha_limite" class="input-fecha">
+                    <input type="date" name="fecha_limite" class="input-fecha" id="input-fecha-limite">
                 </div>
             </div>
         </div>
@@ -54,7 +55,7 @@
                 <div class="section-left">
                     <label>Nombre del Producto</label>
                     <input type="text" required name="nombre_producto" maxlength="255"
-                        placeholder="Ej. Manguera de altra presión" class="input-nombre-producto">
+                        placeholder="Ej. Manguera de altra presión" class="input-nombre-producto" id="input-nombre-producto">
 
                     <label>Cantidad de Piezas a Entregar</label>
                     <div class="quantity-control">
@@ -76,7 +77,7 @@
             <h2>Descripción de la Causa o Detalles Adicionales</h2>
             
             <label class="text-description">Descripción</label>
-                <textarea name="Contenido" class="Contenido" required maxlength="500"
+                <textarea name="Contenido" class="Contenido" required maxlength="500" id="input-descripcion-causa"
                     placeholder="Describa brevemente la causa del pedido o los detalles específicos del trabajo solicitado."></textarea>
             <label class="small-text">Minimo 3 caracteres</label>
         </div>

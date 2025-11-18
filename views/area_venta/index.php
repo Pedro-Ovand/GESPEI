@@ -186,10 +186,13 @@ $conteo_completados = $fila_completados['pedidos_completados'];
     hp.estatus_actual 
 FROM 
     pedido p 
-JOIN 
+-- CAMBIO CLAVE: Usamos LEFT JOIN para aceptar pedidos sin asignación
+LEFT JOIN 
     asignacion_taller a ON p.id_pedido = a.id_pedido_fk
-JOIN 
+-- LEFT JOIN al empleado (Solo si hay asignación)
+LEFT JOIN 
     empleado e ON a.id_empleado_taller_fk = e.id_empleado
+-- El Historial es obligatorio, por lo que puede seguir siendo JOIN (siempre debe tener el estado inicial)
 JOIN 
     historial_pedido hp ON p.id_pedido = hp.id_pedido_fk
 WHERE
@@ -199,7 +202,7 @@ WHERE
         GROUP BY id_pedido_fk
     )
 ORDER BY 
-    p.id_pedido DESC";
+    p.id_pedido DESC"
 
     ?>
 
@@ -249,12 +252,26 @@ ORDER BY
             
             $resultado = mysqli_query($conexion, $consulta);
             if($resultado){
+
                 while ($row = $resultado->fetch_array()){
                 $Id_pedido = $row['id_pedido'];
+                // ... otros campos ...
+                
+                // MANEJO DE LA ASIGNACIÓN Y EL NOMBRE DEL EMPLEADO:
+                // Si el campo 'nombre' está vacío (NULL), asignamos el texto "Ninguno".
+                if (empty($row['nombre'])) {
+                    $Empleado_taller = "Ninguno";
+                } else {
+                    // Si tiene nombre, concatenamos normalmente
+                    $Empleado_taller = $row['nombre'] . ' ' . $row['ap_p'] . ' ' . $row['ap_m'];
+                }
+                
+                // MANEJO DE LA FECHA DE ACEPTACIÓN:
+                // Si la fecha de asignación es NULL, mostramos "Pendiente"
+                $Fecha_aceptacion = empty($row['fecha_asignacion']) ? "Pendiente" : $row['fecha_asignacion'];
+
                 $Cod_interno = $row['cod_interno_producto'];
-                $Empleado_taller = $row['nombre'] . ' ' . $row['ap_p'] . ' ' . $row['ap_m'];
                 $Fecha_envio = $row['fecha_envio'];
-                $Fecha_aceptacion = $row['fecha_asignacion'];
                 $Estatus = $row['estatus_actual'];
         ?>
 
