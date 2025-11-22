@@ -26,6 +26,18 @@ display: flex;
     background-color: #F0F2F5;
 }
 
+.title-container{
+    font-weight: bold;
+    margin-bottom: 10px;
+    margin-top: 10px;
+    font-size: 40px;
+}
+
+.subtitle-container{
+    margin-bottom: 40px;
+    font-size: 20px;
+}
+
 .container-all-right {
     height: 100%;
     width: 80%;
@@ -62,11 +74,32 @@ display: flex;
     margin-bottom: 40px;
 }
 
+.btn-container-one{
+    width: 90%;
+    height: 50px;
+    margin: 10px auto 5px auto;
+    background-color: #1e4bb8;
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 500;
+    color: #ffffff;
+    transition: background-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 10px 0 15px;
+    gap: 10px;
+    font-weight: bold;
+}
+
 .btn-container-two{
     width: 90%;
     height: 50px;
-    margin-bottom: 20px;
-    background-color: #FFFFFF;
+    margin: 10px auto 20px auto;
+    background-color: #F0F2F5;
     border: none;
     border-radius: 8px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -75,6 +108,49 @@ display: flex;
     font-weight: 500;
     color: #333333;
     transition: background-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 10px 0 15px;
+    gap: 10px;
+    
+}
+
+.btn-container-two:hover{
+    background-color: #9c9a9a;
+}
+
+.link-history{
+    text-decoration: none;
+    margin: 0; 
+    padding: 0;
+    width: 100%; /* Si el botón tiene 90% de width, el enlace puede ser 100% de su padre y el botón se centra dentro */
+    text-align: center;
+    
+}
+
+.btn-container-three{
+    width: 90%;
+    height: 50px;
+    margin: 0 auto 20px auto;
+    background-color:#F0F2F5;
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    color: #333333;
+    transition: background-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 10px 0 15px;
+    gap: 10px;
+}
+
+.btn-container-three:hover{
+    background-color: #9c9a9a;
 }
 
 .container-three{
