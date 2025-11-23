@@ -1,146 +1,345 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Area taller</title>
-    <link rel="stylesheet" href="">
+    <title>Area supervisor</title>
+    <link rel="stylesheet" href="../../public/assets/supervisorStyle.css">
     <link rel="icon" type="image/png" href="../../img/logo_comind.png">
 </head>
+
 <body>
-    
-    <div class="container-all">
-    
+
+    <div class="container-all-left">
+
         <div class="container-one">
 
             <img src="../../img/logo_comind.png" alt="Logotipo de la empresa" class="logo">
             <div class="header-text">
                 <h1>Sistema de Gestión</h1>
-                <p>Dashboard de taller</p>
+                <p>Dashboard de supervisor</p>
             </div>
 
         </div>
 
         <div class="container-two">
 
-            <a ><button class="btn-inicio"> <p>Inicio</p></a>
+            <a href="../area_taller/index.html" class="link-history">
+                <button class="btn-container-one">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-house-icon lucide-house">
+                        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+                        <path
+                            d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    </svg>
+                    <p>Inicio</p>
 
-            </button>
+                </button></a>
 
-            <button class="btn-historial"> <p>Historial</p>
+            <a href="" class="link-history"><button class="btn-container-two">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-chart-column-decreasing-icon lucide-chart-column-decreasing">
+                        <path d="M13 17V9" />
+                        <path d="M18 17v-3" />
+                        <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+                        <path d="M8 17V5" />
+                    </svg>
+                    <p>Reportes</p>
 
-            </button>
+                </button></a>
 
-            <button class="btn-perfil"> <p>Perfil</p>
+            <a href="profile.html" class="link-history">
+                <button class="btn-container-three">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-users-icon lucide-users">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                        <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                        <circle cx="9" cy="7" r="4" />
+                    </svg>
+                    <p>Aministracion</p>
+                </button></a>
 
-            </button>
+
+            <a href="profile.html" class="link-history">
+                <button class="btn-container-three">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-user-icon lucide-user">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    <p>Perfil</p>
+                </button></a>
 
         </div>
 
-            </button>
 
-            <button>
-
-            </button>
-
-            <button>
-
-            </button>
-
-        </div>
 
         <div class="container-three">
-
+            <p>Sistema GESPEI v1.0</p>
         </div>
 
     </div>
 
+    <div class="container-all-right">
+
+        <div class="box-all">
+
+            <box class="box-one">
+                <div class="text-box-one">
+                    <p class="text-title-box-one">Pedidos pendientes</p>
+
+                    <h2 class="count">12</h2>
+
+                    <p class="text-info">Por iniciar</p>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                    stroke="#d51010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide-clock">
+                    <path d="M12 6v6l4 2" />
+                    <circle cx="12" cy="12" r="10" />
+                </svg>
+            </box>
+
+            <box class="box-one">
+                <div class="text-box-one">
+                    <p class="text-title-box-one">Pedidos en proceso</p>
+
+                    <h2 class="count">24</h2>
+
+                    <p class="text-info">En ejecución</p>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                    stroke="#1e4bb8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-cog">
+                    <path d="M11 10.27 7 3.34" />
+                    <path d="m11 13.73-4 6.93" />
+                    <path d="M12 22v-2" />
+                    <path d="M12 2v2" />
+                    <path d="M14 12h8" />
+                    <path d="m17 20.66-1-1.73" />
+                    <path d="m17 3.34-1 1.73" />
+                    <path d="M2 12h2" />
+                    <path d="m20.66 17-1.73-1" />
+                    <path d="m20.66 7-1.73 1" />
+                    <path d="m3.34 17 1.73-1" />
+                    <path d="m3.34 7 1.73 1" />
+                    <circle cx="12" cy="12" r="2" />
+                    <circle cx="12" cy="12" r="8" />
+                </svg>
+            </box>
 
 
-<!-- Encabezado de la pagina -->
-    <header class="header">
-        <div class="header-left">
-            <img src="../../img/logo_comind.png" alt="Logotipo de la empresa" class="logo">
-            <div class="header-text">
-                <h1>Sistema de Gestión</h1>
-                <p>Dashboard de ventas</p>
-            </div>
+            <box class="box-one">
+                <div class="text-box-one">
+                    <p class="text-title-box-three">Entregados (Mes)</p>
+
+                    <h2 class="count">147</h2>
+
+                    <p class="text-info">Completados</p>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                    stroke="#0ed825" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide-badge-check">
+                    <path
+                        d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+                    <path d="m9 12 2 2 4-4" />
+                </svg>
+            </box>
+
+
+            <box class="box-one">
+                <div class="text-box-one">
+                    <p class="text-title-box-three">Cancelados (Mes)</p>
+
+                    <h2 class="count">5</h2>
+
+                    <p class="text-info">No realizados</p>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                    stroke="#374151" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide-circle-x">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="m15 9-6 6" />
+                    <path d="m9 9 6 6" />
+                </svg>
+
+            </box>
+
         </div>
 
-        <div class="header-right">
-            <div class="header-text">
-                    <p class="nombre-vendedor"><?php echo $nombre_empleado; ?></p>
-                    <p>Vendedor</p>
-            </div>
-            
-            <div class="profile-dropdown">
-                <button class="profile-btn" id="profile-toggle">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-icon lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                </button>
+        <div class="box-section-two">
 
-                <div class="dropdown-content" id="profile-menu">
-                    <a href="../../views/users/profile.php">Ver Perfil</a> 
-                    <a href="../../app/Controllers/LogoutController.php">Cerrar Sesión</a>
+            <div class="box-statistics">
+                <p class="chart-title">Distribución por Estatus</p>
+
+                <div class="pie-chart-container">
+                    <div class="pie-chart"></div>
+                </div>
+
+                <ul class="chart-legend">
+                    <li>
+                        <span class="legend-color color-recibido"></span>
+                        Recibido: 25%
+                    </li>
+                    <li>
+                        <span class="legend-color color-en-proceso"></span>
+                        En Proceso: 35%
+                    </li>
+                    <li>
+                        <span class="legend-color color-realizado"></span>
+                        Realizado: 30%
+                    </li>
+                    <li>
+                        <span class="legend-color color-refacciones"></span>
+                        Pendiente Refacciones: 10%
+                    </li>
+                </ul>
+            </div>
+
+            <div class="box-statistics">
+                <p class="chart-title">Productividad Mensual</p>
+
+                <div class="line-chart-area">
+                    <div class="y-axis">
+                        <span>200</span>
+                        <span>175</span>
+                        <span>150</span>
+                        <span>125</span>
+                        <span>100</span>
+                    </div>
+
+                    <div class="chart-grid">
+                        <!-- SVG con polyline + circles para los puntos -->
+                        <svg class="line-graph" viewBox="0 0 500 200" preserveAspectRatio="none" aria-hidden="true">
+                            <!-- Línea -->
+                            <polyline points="
+                        50,150
+                        150,100
+                        250,120
+                        350,70
+                        450,50
+                        500,60
+                    " fill="none" stroke="#2F6BF0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+
+                            <!-- Puntos (coinciden con las coordenadas anteriores) -->
+                            <circle cx="50" cy="150" r="4.5" fill="#2F6BF0" />
+                            <circle cx="150" cy="100" r="4.5" fill="#2F6BF0" />
+                            <circle cx="250" cy="120" r="4.5" fill="#2F6BF0" />
+                            <circle cx="350" cy="70" r="4.5" fill="#2F6BF0" />
+                            <circle cx="450" cy="50" r="4.5" fill="#2F6BF0" />
+                            <circle cx="500" cy="60" r="4.5" fill="#2F6BF0" />
+                        </svg>
+
+                        <!-- línea de la "grid" horizontal (tenue) -->
+                        <div class="grid-lines" aria-hidden="true"></div>
+                    </div>
+                </div>
+
+                <div class="x-axis">
+                    <span>Ene</span>
+                    <span>Feb</span>
+                    <span>Mar</span>
+                    <span>Abr</span>
+                    <span>May</span>
+                    <span>Jun</span>
                 </div>
             </div>
-        </div>
 
-        
-    </header>
+            <div class="box-statistics">
+                <p class="chart-title">Pedidos por Causa</p>
 
-<!-- Esta seccion son las cajas de estadisticas-->
-    <div class="box-all">
+                <div class="bar-chart-area">
 
-        <div class="box-item">
-            <div>
-                <p>Pedidos en proceso</p>
-                <p class="valor"><?php echo $conteo_en_proceso; ?></p>
-            </div>
-            <svg class="icon-refresh" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 -10 24 44"
-                fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
-                <path d="M21 3v5h-5" />
-                <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
-                <path d="M8 16H3v5" />
-            </svg>
-        </div>
+                    <div class="y-axis">
+                        <span>200</span>
+                        <span>150</span>
+                        <span>100</span>
+                        <span>50</span>
+                        <span>0</span>
+                    </div>
 
+                    <div class="chart-grid bars-grid">
 
-        <div class="box-item">
-            <div>
-                <p>Listo para entrega</p>
-                <p class="valor"><?php echo $conteo_entrega; ?></p>
-            </div>
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 -10 24 44" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                class="icon-package">
-                <path
-                    d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
-                <path d="M12 22V12" />
-                <polyline points="3.29 7 12 12 20.71 7" />
-                <path d="m7.5 4.27 9 5.15" />
-            </svg>
-        </div>
+                        <div class="bar-group">
+                            <div class="bar" style="height: 60%;"></div> <span class="bar-label">Creación</span>
+                        </div>
 
+                        <div class="bar-group">
+                            <div class="bar" style="height: 90%;"></div>
+                            <span class="bar-label">Reparación</span>
+                        </div>
 
-        <div class="box-item">
-            <div>
-                <p>Completados (Últimos 7 días)</p>
-                <p class="valor"><?php echo $conteo_completados; ?></p>
+                        <div class="bar-group">
+                            <div class="bar" style="height: 55%;"></div>
+                            <span class="bar-label">Mantenimiento</span>
+                        </div>
+
+                        <div class="bar-group">
+                            <div class="bar" style="height: 40%;"></div>
+                            <span class="bar-label">Modificación</span>
+                        </div>
+
+                        <div class="bar-group">
+                            <div class="bar" style="height: 80%;"></div>
+                            <span class="bar-label">Chequeo</span>
+                        </div>
+
+                    </div>
+                </div>
             </div>
 
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 -10 24 44" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                class="icon-check">
-                <path
-                    d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
-                <path d="m9 12 2 2 4-4" />
-            </svg>
         </div>
 
-    </div>
+        <div class="box-section-three">
+            <p>Actividades recientes</p>
+            <div class="act-recent">
+                <div class="circle">
+                    <p>CL</p>
+                </div>
+                <div class="act-text">
+                    <p><strong>Carlos López </strong>cambió el estatus del Pedido #00231 a <span class="status"> Realizado</span></p> 
+                    <p>Hace 6 horas</p>
+                </div>
+            </div>
+
+            <div class="act-recent">
+                <div class="circle">
+                    <p>AM</p>
+                </div>
+                <div class="act-text">
+                    <p><strong>Ana Martínez </strong>canceló el Pedido #00228 con estatus <span class="status-2"> Cancelado</span></p> 
+                    <p>Hace 8 horas</p>
+                </div>
+            </div>
+
+            <div class="act-recent">
+                <div class="circle">
+                    <p>RD</p>
+                </div>
+                <div class="act-text">
+                    <p><strong>Carlos López </strong>Roberto Díaz inició el Pedido #00227 con estatus <span class="status-3"> En proceso</span></p> 
+                    <p>Hace 10 horas</p>
+                </div>
+            </div>
+
+            <div class="act-recent">
+                <div class="circle">
+                    <p>CL</p>
+                </div>
+                <div class="act-text">
+                    <p><strong>Carlos López </strong>actualizó el Pedido #00229 con estatus a <span class="status-4"> Pendiente</span></p> 
+                    <p>Hace 11 horas</p>
+                </div>
+            </div>
 
 
+        </div>
 
 </body>
+
 </html>

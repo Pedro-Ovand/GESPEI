@@ -23,7 +23,7 @@ display: flex;
     flex-direction: column;
     height: 100%;
     width: 20%;
-    background-color: #F0F2F5;
+    background-color: #ffffff;
 }
 
 .title-container{
@@ -41,7 +41,7 @@ display: flex;
 .container-all-right {
     height: 100%;
     width: 80%;
-    background-color: #FFFFFF;
+    background-color: #F0F2F5;
     overflow: auto;
     padding: 2%;
 }
@@ -168,8 +168,11 @@ display: flex;
     width: 100%;
     height: 400px;
     margin: 20px auto;
-    box-shadow: 0 6px 8px -1px rgb(0 0 0 / 0.15), 0 4px 6px -2px rgb(0 0 0 / 0.1);
+    box-shadow: 
+    0 0 8px 0 rgba(0, 0, 0, 0.15), /* Sombra principal más difusa (offset x=0, y=0) */
+    0 0 4px 0 rgba(0, 0, 0, 0.1); 
     border-radius: 15px;
+    background-color: #FFFFFF;
 }
 
 .title-box-major-earring{
@@ -178,7 +181,14 @@ display: flex;
     padding: 20px;
     border-top-left-radius: 15px;
     border-top-right-radius: 15px;
+    display: flex;
+    align-items: center;
 }
+
+.title-earring{
+    margin-left: 15px;
+}
+
 
 .context-box{
     display: flex;
@@ -188,7 +198,7 @@ display: flex;
 }
 
 .box-order{
-    border: #42404072 1px solid;
+    border: #cecece 1px solid;
     padding: 2%;
     border-radius: 10px;
     display: flex;
@@ -196,6 +206,14 @@ display: flex;
     width: 26%;
     gap: 25px;
 }
+
+.box-order:hover{
+    box-shadow: 
+    0 0 12px 0 rgba(0, 0, 0, 0.25), /* Sombra principal más difusa (offset x=0, y=0) */
+    0 0 6px 0 rgba(0, 0, 0, 0.15); 
+    cursor: pointer;
+}
+
 
 .order-id{
     font-weight: bold;
@@ -238,8 +256,11 @@ display: flex;
     width: 100%;
     height: 400px;
     margin: 40px 0 0 0;
-    box-shadow: 0 6px 8px -1px rgb(0 0 0 / 0.15), 0 4px 6px -2px rgb(0 0 0 / 0.1);
+    box-shadow: 
+    0 0 8px 0 rgba(0, 0, 0, 0.15), /* Sombra principal más difusa (offset x=0, y=0) */
+    0 0 4px 0 rgba(0, 0, 0, 0.1); 
     border-radius: 15px;
+    background-color: #FFFFFF;
 }
 
 .title-box-major-process{
@@ -248,6 +269,8 @@ display: flex;
     padding: 20px;
     border-top-left-radius: 15px;
     border-top-right-radius: 15px;
+    display: flex;
+    align-items: center;
 }
 
 .context-box-process{
@@ -259,13 +282,20 @@ display: flex;
 }
 
 .box-order-process{
-    border: #000000 1px solid;
+    border: #cecece 1px solid;
     padding: 2% 2% 0 2%;
     border-radius: 10px;
     display: flex;
     flex-direction: column;
     width: 100%;
     gap: 10px;
+}
+
+.box-order-process:hover{
+    box-shadow: 
+    0 0 12px 0 rgba(0, 0, 0, 0.25), /* Sombra principal más difusa (offset x=0, y=0) */
+    0 0 6px 0 rgba(0, 0, 0, 0.15); 
+    cursor: pointer;
 }
 
 .info{
