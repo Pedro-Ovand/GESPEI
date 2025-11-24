@@ -276,7 +276,7 @@ ORDER BY
         ?>
 
             <div class="box">
-                <form action="PuestosEstudiante.php" method="POST">
+                <form action="product.html" method="POST">
                     <input type="hidden" name="id_vacante" value="<?php echo $Id_pedido; ?>">
                     <button type="submit" class="box-order">
                         <p>PED-<?php echo $Id_pedido; ?></p> 
