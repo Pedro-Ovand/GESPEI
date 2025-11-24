@@ -35,10 +35,10 @@ if(mysqli_num_rows($validar_login) === 1){
                 header("Location: ../../views/area_venta/index.php"); 
                 break;
             case 2: // Taller
-                header("Location: ../../views/taller/index.php");
+                header("Location: ../../views/area_taller/index.html");
                 break;
             case 3: // Supervisor
-                header("Location: ../../views/supervisor/index.php");
+                header("Location: ../../views/area_supervisor/index.html");
                 break;
             default:
                 header("Location: ../../index.php?error=rol"); 

@@ -163,6 +163,31 @@ display: flex;
     height: 10%;
 }
 
+.btn-cerrar-sesion{
+    width: 90%;
+    height: 40px;
+    margin: 10px auto 20px auto;
+    background-color: #ffffff; 
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    color: #000000;
+    transition: background-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-weight: bold;
+}
+
+.btn-cerrar-sesion:hover{
+    background-color: #d1d5db;
+    cursor: pointer;
+}
+
 /* lado derecho */
 
 .box-all{

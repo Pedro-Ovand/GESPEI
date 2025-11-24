@@ -93,7 +93,7 @@ $conteo_completados = $fila_completados['pedidos_completados'];
             <img src="../../img/logo_comind.png" alt="Logotipo de la empresa" class="logo">
             <div class="header-text">
                 <h1>Sistema de Gestión</h1>
-                <p>Dashboard de ventas</p>
+                <p>Area de ventas</p>
             </div>
         </div>
 
@@ -279,7 +279,7 @@ ORDER BY
                 <form action="PuestosEstudiante.php" method="POST">
                     <input type="hidden" name="id_vacante" value="<?php echo $Id_pedido; ?>">
                     <button type="submit" class="box-order">
-                        <p><?php echo $Id_pedido; ?></p> 
+                        <p>PED-<?php echo $Id_pedido; ?></p> 
                         <p><?php echo $Cod_interno ?> </p> 
                         <p><?php echo $Empleado_taller ?></p>  
                         <p><?php echo $Fecha_envio ?></p> 
