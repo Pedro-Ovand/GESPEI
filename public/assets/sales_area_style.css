@@ -180,7 +180,7 @@ body {
 
 .content-header .btn-new-order {
     padding: 10px 16px;
-    background-color: #0052A3;
+    background-color:  #6A5ACD;
     color: #FFFFFF;
     border: none;
     border-radius: 6px;
@@ -192,7 +192,7 @@ body {
 }
 
 .content-header .btn-new-order:hover {
-    background-color: #0a63c9;
+    background-color: #5a7ecd;
 }
 
 .busqueda {
@@ -215,7 +215,7 @@ body {
 .search-btn {
     padding: 10px 14px;
     border: none;
-    background: #0052A3;   /* color del botón */
+    background: #6A5ACD;   /* color del botón */
     color: #fff;
     border-radius: 6px;
     cursor: pointer;

@@ -211,7 +211,7 @@ body {
 
 .btn-generate-report{
     width: 20%;
-    background-color: #1e4bb8;
+    background-color: #6A5ACD;
     font-size: 18px;
     color: #ffffff;
     padding: 1%;
@@ -221,12 +221,14 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+    text-decoration: dashed;
 }
 
 .btn-generate-report:hover{
-    background-color: #154a86;
+    background-color: red;
     cursor: pointer;
 }
+
 
 .btn-generate-report p{
     margin-left: 5px;
@@ -296,7 +298,7 @@ body {
 
 .btn-apply-filters{
     width: 12%;
-    background-color: #1e4bb8;
+    background-color: #6A5ACD;
     font-size: 18px;
     color: #ffffff;
     padding: .5%;
@@ -317,7 +319,7 @@ body {
 }
 
 .btn-apply-filters:hover{
-    background-color: #154a86;
+    background-color: red;
     cursor: pointer;
 }
 
@@ -365,7 +367,7 @@ body {
 }
 
 .btn-action{
-background-color: #1e4bb8;
+background-color:#6A5ACD;
 color: #ffffff;
 border: none;
 padding: 5px;
