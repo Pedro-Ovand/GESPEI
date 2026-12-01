@@ -40,4 +40,4 @@ GESPEI/
 │   ├── area_taller/
 │   └── area_venta/
 ├── index.php       # Punto de entrada y enrutamiento principal
-└── README.md       # Documentación del proyecto
+└── README.md       # Documentación del proyecto.
